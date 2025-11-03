@@ -1,0 +1,167 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background-color: #f8f8fc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 12% 60% 28%;
+  height: 90vh;
+  width: 90%;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+/* Sidebar (Left) */
+.sidebar {
+  background: #fff;
+  border-right: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 1rem;
+}
+
+.signout-btn {
+  background: none;
+  border: none;
+  color: #c0392b;
+  font-size: 1rem;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 1rem;
+  transition: color 0.2s;
+}
+
+.signout-btn:hover {
+  color: #e74c3c;
+}
+
+/* Main Feed */
+.feed {
+  background-color: #f8f8fc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 2rem;
+}
+
+.feed h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #5d3ebd;
+  margin-bottom: 1.5rem;
+}
+
+.feed-box {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  padding: 2rem;
+  text-align: center;
+}
+
+.feed-box p {
+  color: #777;
+  font-size: 1rem;
+}
+
+/* Right Panel */
+.right-panel {
+  background: #fff;
+  border-left: 1px solid #eee;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.brand {
+  font-size: 1.4rem;
+  color: #5d3ebd;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.nav-title {
+  color: #777;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+ul {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+ul li {
+  margin-bottom: 0.7rem;
+}
+
+ul li a {
+  text-decoration: none;
+  color: #5d3ebd;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: color 0.2s;
+}
+
+ul li a:hover {
+  color: #7e5dea;
+}
+
+/* Create Post Button */
+.create-btn {
+  background: #a279ec;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.3s;
+}
+
+.create-btn:hover {
+  background: #8c63e3;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .sidebar, .right-panel {
+    display: none;
+  }
+
+  .feed {
+    width: 100%;
+    padding: 1rem;
+  }
+
+  .feed-box {
+    padding: 1.5rem;
+  }
+}

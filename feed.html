@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YourSpace Feed</title>
+  <link rel="stylesheet" href="feed.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <button class="signout-btn">← Sign Out</button>
+    </aside>
+
+    <!-- Main Feed -->
+    <main class="feed">
+      <h2>Your Feed</h2>
+      <div class="feed-box">
+        <p>No posts yet! Start sharing.</p>
+      </div>
+    </main>
+
+    <!-- Right Navigation Panel -->
+    <aside class="right-panel">
+      <h3 class="brand">YourSpace</h3>
+      <div class="nav-section">
+        <p class="nav-title">Navigation</p>
+        <ul>
+          <li><a href="home.html">🏠 Home</a></li>
+          <li><a href="#">🔍 Explore</a></li>
+          <li><a href="profile.html">👤 Profile</a></li>
+        </ul>
+      </div>
+      <button class="create-btn">＋ Create Post</button>
+    </aside>
+
+  </div>
+</body>
+  <script>
+    // Simple protection: require a stored authToken and userEmail
+    (function(){
+      const token = localStorage.getItem('authToken');
+      const email = localStorage.getItem('userEmail');
+      if (!token || !email) {
+        // not authenticated -> send to login
+        window.location.href = 'index.html';
+        return;
+      }
+
+      // set up sign out button
+      const btn = document.querySelector('.signout-btn');
+      if (btn) btn.addEventListener('click', () => {
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('userEmail');
+        window.location.href = 'index.html';
+      });
+    })();
+  </script>
+</html>
